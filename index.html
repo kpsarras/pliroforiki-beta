@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link data-app rel="manifest" href="manifest.webmanifest">
+<link data-app rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link data-app rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta data-app name="apple-mobile-web-app-title" content="Πληροφορική">
+<meta data-app name="apple-mobile-web-app-capable" content="yes">
+<meta data-app name="mobile-web-app-capable" content="yes">
+<meta data-app name="theme-color" content="#1f3a68">
 </head>
 <body>
 <title>Πληροφορική Γ΄ Λυκείου</title>
@@ -96,7 +103,9 @@ async function open_(code){
  const st=new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'));
  return await new Response(st).text();
 }
-function show(html){document.open();document.write(html);document.close()}
+// Το document.write αντικαθιστά όλο το έγγραφο: οι ετικέτες [data-app] (εικονίδιο, όνομα, manifest) περνούν και στη σελίδα που ανοίγει.
+const APP=[...document.querySelectorAll('[data-app]')].map(e=>e.outerHTML).join('');
+function show(html){html=html.replace('<head>',()=>'<head>'+APP);document.open();document.write(html);document.close()}
 const f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go'),inp=document.getElementById('code');
 const say=(t,bad)=>{msg.textContent=t;msg.className='msg'+(bad?' bad':'')};
 async function tryCode(code,silent){
