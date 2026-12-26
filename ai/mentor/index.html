@@ -227,9 +227,9 @@
   <p class="muted" style="margin-top:0">Χρειάζεσαι λογαριασμό σε μία από τις παρακάτω εταιρείες AI. Αν είσαι μαθητής, ζήτησε από τον γονιό ή τον κηδεμόνα σου να βγάλει το κλειδί. Κάθε ερώτηση χρεώνεται στον λογαριασμό του, οπότε καλό είναι να ορίσει εκεί όριο εξόδων.</p>
   <label for="bk_provider">Εταιρεία (πάροχος)</label>
   <select id="bk_provider">
-    <option value="claude">Claude (Anthropic) · προτείνεται</option>
+    <option value="gemini">Gemini (Google) · προτείνεται</option>
+    <option value="claude">Claude (Anthropic)</option>
     <option value="openai">OpenAI (ChatGPT)</option>
-    <option value="gemini">Gemini (Google)</option>
     <option value="mistral">Mistral (ευρωπαϊκή)</option>
     <option value="deepseek">DeepSeek</option>
   </select>
@@ -239,7 +239,7 @@
   <div id="bk_err" class="note warnnote hidden" role="alert"></div>
   <label for="bk_model">Μοντέλο <span class="muted" style="font-weight:400">(προαιρετικό)</span></label>
   <input id="bk_model" spellcheck="false">
-  <div id="bk_gem" class="note warnnote hidden">⚠ Οι όροι της Google για το Gemini API δεν επιτρέπουν χρήση από άτομα κάτω των 18. Χρησιμοποίησέ το μόνο αν είσαι ενήλικας.</div>
+  <div id="bk_gem" class="note warnnote hidden">⚠ Οι όροι της Google για το Gemini API δεν επιτρέπουν χρήση από άτομα κάτω των 18. Χρησιμοποίησέ το μόνο αν είσαι ενήλικας, και με κλειδί που έχει ενεργή χρέωση, γιατί αυτό ζητά η Google στην Ευρώπη.</div>
   <div class="note">🔒 Το κλειδί μένει <b>μόνο σε αυτή τη συσκευή</b>. Με κάθε ερώτηση περνά από τον server του Μέντωρ-ΑΙ προς την εταιρεία που διάλεξες και δεν αποθηκεύεται πουθενά. Μη το βάζεις σε υπολογιστή που χρησιμοποιούν κι άλλοι.</div>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">
     <button class="hbtn" id="bk_remove">🗑 Αφαίρεση κλειδιού</button>
@@ -448,7 +448,7 @@ function bkSync(){
 }
 function openKey(){
   $("menu").classList.add("hidden");
-  const b = BYOK || { provider: "claude", key: "", model: "" };
+  const b = BYOK || { provider: "gemini", key: "", model: "" };
   $("bk_provider").value = b.provider; $("bk_key").value = b.key || ""; $("bk_model").value = b.model || "";
   $("bk_key").type = "password"; $("bk_remove").classList.toggle("hidden", !BYOK);
   bkSync(); $("byokdlg").showModal();
