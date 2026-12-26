@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoclass · Ψηφιακός βοηθός</title>
+<meta name="description" content="Ο Μέντωρ-ΑΙ, ο βοηθός ΓΛΩΣΣΑΣ, και το Glossa++ για το βιβλίο Πληροφορικής Γ΄ Λυκείου.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Literata:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Commissioner,system-ui,sans-serif;color:#1d2433;background:#eef3fb;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(180deg,#1d2d51,#172442);color:#fff;padding:28px 20px 34px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,220,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,220,.13) 1px,transparent 1px);background-size:44px 44px}
+.wrap{max-width:760px;margin:0 auto;position:relative}
+.k{color:#f7aebb;font-weight:600;font-size:15px}
+h1{font-size:clamp(26px,6vw,38px);font-weight:800;margin:6px 0 8px;line-height:1.15}
+header p{margin:0;color:#d5dcf0;font-family:Literata,Georgia,serif;font-size:16px;line-height:1.6}
+.chip{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(197,202,255,.45);font-size:14px;color:#e4e7ff}
+main{flex:1;padding:22px 16px 30px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:-40px}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+a.card{display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:22px;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(23,36,66,.12);border:2px solid transparent;transition:.15s}
+a.card:hover,a.card:focus{border-color:#1f4e9c;transform:translateY(-2px)}
+.ic{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ic svg{width:40px;height:40px}
+.pg{background:linear-gradient(135deg,#4F46E5,#7C3AED)}
+.gl{background:#1f4e9c;color:#fff;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px}
+.card b{font-size:22px;font-weight:800;color:#1f4e9c}
+.card.p b{color:#2b2470}
+.card span{font-family:Literata,Georgia,serif;font-size:15.5px;line-height:1.55;color:#333a48;margin:6px 0 16px}
+.go{margin-top:auto;align-self:flex-start;padding:10px 18px;border-radius:10px;font-weight:600;font-size:15px;color:#fff;background:#1f4e9c}
+.card.p .go{background:linear-gradient(135deg,#4F46E5,#7C3AED)}
+.note{margin-top:20px;background:#fff4e6;border-left:5px solid #e8590c;border-radius:0 12px 12px 0;padding:14px 18px}
+.note b{color:#c2410c;font-size:16px}
+.note p{margin:4px 0 0;font-family:Literata,Georgia,serif;font-size:15px;line-height:1.6}
+.code{margin-top:14px;font-size:14.5px;color:#5b6170;line-height:1.5}
+footer{background:#b3122e;color:#fff;font-size:13.5px;padding:14px 16px;text-align:center}
+</style></head><body>
+<header><div class="wrap">
+<div class="k"><a href="../" style="color:inherit">Algoclass</a> · Πληροφορική Γ΄ Λυκείου</div>
+<h1>Ο ψηφιακός βοηθός του βιβλίου</h1>
+<p>Κόλλησες σε μια άσκηση ή θέλεις να γράψεις και να τρέξεις ΓΛΩΣΣΑ; Διάλεξε από κάτω.</p>
+<div class="chip" id="chip" hidden></div>
+</div></header>
+<main><div class="wrap">
+<div class="cards">
+<a class="card p" id="pingko" href="https://kpsarras.github.io/pliroforiki/voithos.html"><div class="ic pg"><svg viewBox="0 0 24 24" fill="none"><g transform="rotate(-0.0 7.6 6.2)"><path d="M7.6 6.4 6.3 2.9 9.7 5.2" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(0.0 16.4 6.2)"><path d="M16.4 6.4 17.7 2.9 14.3 5.2" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(0.0 6.4 11.6)"><path d="M6.2 11.4c-1.9.8-2.7 3.3-2 5.9.2.6.7.8 1.2.4 1.4-1.2 2.2-3 2.3-4.8" fill="white" fill-opacity=".9"/></g><g transform="rotate(-0.0 17.6 11.6)"><path d="M17.8 11.4c1.9.8 2.7 3.3 2 5.9-.2.6-.7.8-1.2.4-1.4-1.2-2.2-3-2.3-4.8" fill="white" fill-opacity=".9"/></g><path d="M12 5c-3.9 0-6.6 2.6-6.6 6.6 0 4.9 2.9 8.6 6.6 8.6s6.6-3.7 6.6-8.6C18.6 7.6 15.9 5 12 5Z" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.3 15.8c.7 2 1.6 3.1 2.7 3.1s2-1.1 2.7-3.1c-.8-.6-1.7-.9-2.7-.9s-1.9.3-2.7.9Z" fill="white" fill-opacity=".4"/><path d="M10.5 16.6l.5.4.5-.4M12.5 16.6l.5.4.5-.4M11.5 17.8l.5.4.5-.4" stroke="white" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.3c-1-1.5-2.5-2.1-3.9-1.8-1.6.4-2.7 2-2.5 3.8.2 2 1.9 3.5 4 3.6 1 .1 1.8-.3 2.4-.9.6.6 1.4 1 2.4.9 2.1-.1 3.8-1.6 4-3.6.2-1.8-.9-3.4-2.5-3.8-1.4-.3-2.9.3-3.9 1.8Z" fill="white" fill-opacity=".28"/><circle cx="7.6" cy="13.3" r=".75" fill="#F9A8D4" fill-opacity=".8"/><circle cx="16.4" cy="13.3" r=".75" fill="#F9A8D4" fill-opacity=".8"/><circle cx="9.3" cy="10.4" r="2.55" fill="white"/><circle cx="9.30" cy="10.40" r="1.2" fill="#3B1A78"/><circle cx="9.75" cy="9.90" r=".42" fill="white"/><circle cx="14.7" cy="10.4" r="2.55" fill="white"/><circle cx="14.70" cy="10.40" r="1.2" fill="#3B1A78"/><circle cx="15.15" cy="9.90" r=".42" fill="white"/><path d="M11.1 12.8h1.8L12 14.2Z" fill="#FBBF24" stroke="#FBBF24" stroke-width=".8" stroke-linejoin="round"/><path d="M10 20.5h1.6M12.4 20.5H14" stroke="#FBBF24" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+<b>Μέντωρ-ΑΙ</b><span>Ο βοηθός ΓΛΩΣΣΑΣ. Βρίσκει μαζί σου το λάθος, σου δίνει υπόδειξη ή σου εξηγεί τον κώδικα, και σε στέλνει στη σωστή ενότητα του βιβλίου.</span>
+<div class="go">Ρώτα τον Μέντωρ-ΑΙ →</div></a>
+<a class="card" href="https://kpsarras.github.io/glossaplus/"><div class="ic gl">++</div>
+<b>Glossa++</b><span>Γράψε και τρέξε προγράμματα ΓΛΩΣΣΑΣ στο κινητό ή στον υπολογιστή. Μπορείς να την εγκαταστήσεις σαν εφαρμογή, και έχει μέσα τον Μέντωρ-ΑΙ.</span>
+<div class="go">Άνοιξε το Glossa++ →</div></a>
+</div>
+<div class="note"><b>Υποδείξεις, όχι έτοιμες λύσεις</b>
+<p>Ο Μέντωρ-ΑΙ σε βοηθά να σκεφτείς, δεν λύνει τις ασκήσεις στη θέση σου. Στις Πανελλαδικές γράφεις μόνος σου, οπότε η υπόδειξη αξίζει περισσότερο από την απάντηση.</p></div>
+<p class="code">Για τον Μέντωρ-ΑΙ χρειάζεσαι τον <b>κωδικό μαθητή</b> που σου δίνει ο καθηγητής σου.</p>
+</div></main>
+<footer>Κωνσταντίνος Ψαρράς · Καθηγητής Πληροφορικής · 2026–2027</footer>
+<script>
+// Τα QR στο τέλος κάθε κεφαλαίου έχουν ?k=N (π.χ. ?k=1)
+const K={"0":"Εισαγωγή","1":"Ανάλυση προβλήματος","2":"Βασικές έννοιες αλγορίθμων","3":"Δομές δεδομένων και αλγόριθμοι","4":"Τεχνικές σχεδίασης αλγορίθμων","6":"Εισαγωγή στον προγραμματισμό","7":"Βασικές έννοιες προγραμματισμού","8":"Επιλογή και επανάληψη","9":"Πίνακες","10":"Υποπρογράμματα","11":"Σύγχρονα προγραμματιστικά περιβάλλοντα","13":"Εκσφαλμάτωση προγράμματος"};
+const k=new URLSearchParams(location.search).get("k");
+if(k&&K[k]){const c=document.getElementById("chip");c.textContent="Ήρθες από το Κεφάλαιο "+k+" · "+K[k];c.hidden=false;
+ document.getElementById("pingko").href="https://kpsarras.github.io/pliroforiki/voithos.html?k="+encodeURIComponent(k);}
+</script>
+</body></html>
