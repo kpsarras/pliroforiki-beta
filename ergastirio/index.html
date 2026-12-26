@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="el"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoclass · Διαδραστικές δραστηριότητες</title>
+<meta name="description" content="Οι διαδραστικές δραστηριότητες του βιβλίου Πληροφορικής Γ΄ Λυκείου.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&family=Literata:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Commissioner,system-ui,sans-serif;color:#1d2433;background:#eef3fb;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(180deg,#1d2d51,#172442);color:#fff;padding:28px 20px 34px;position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,150,220,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,220,.13) 1px,transparent 1px);background-size:44px 44px}
+.wrap{max-width:760px;margin:0 auto;position:relative}
+.k{color:#f7aebb;font-weight:600;font-size:15px}
+h1{font-size:clamp(26px,6vw,38px);font-weight:800;margin:6px 0 8px;line-height:1.15}
+header p{margin:0;color:#d5dcf0;font-family:Literata,Georgia,serif;font-size:16px;line-height:1.6}
+.chip{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(197,202,255,.45);font-size:14px;color:#e4e7ff}
+main{flex:1;padding:22px 16px 30px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:-40px}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+a.card{display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:22px;text-decoration:none;color:inherit;box-shadow:0 4px 18px rgba(23,36,66,.12);border:2px solid transparent;transition:.15s}
+a.card:hover,a.card:focus{border-color:#1f4e9c;transform:translateY(-2px)}
+.ic{width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.ic svg{width:40px;height:40px}
+.pg{background:linear-gradient(135deg,#4F46E5,#7C3AED)}
+.gl{background:#1f4e9c;color:#fff;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px}
+.card b{font-size:22px;font-weight:800;color:#1f4e9c}
+.card.p b{color:#2b2470}
+.card span{font-family:Literata,Georgia,serif;font-size:15.5px;line-height:1.55;color:#333a48;margin:6px 0 16px}
+.go{margin-top:auto;align-self:flex-start;padding:10px 18px;border-radius:10px;font-weight:600;font-size:15px;color:#fff;background:#1f4e9c}
+.card.p .go{background:linear-gradient(135deg,#4F46E5,#7C3AED)}
+.note{margin-top:20px;background:#fff4e6;border-left:5px solid #e8590c;border-radius:0 12px 12px 0;padding:14px 18px}
+.note b{color:#c2410c;font-size:16px}
+.note p{margin:4px 0 0;font-family:Literata,Georgia,serif;font-size:15px;line-height:1.6}
+.code{margin-top:14px;font-size:14.5px;color:#5b6170;line-height:1.5}
+footer{background:#b3122e;color:#fff;font-size:13.5px;padding:14px 16px;text-align:center}
+
+a.card{padding:18px 22px}.card span{margin:4px 0 0}
+</style></head><body>
+<header><div class="wrap">
+<div class="k"><a href="../" style="color:inherit">Algoclass</a> · Πληροφορική Γ΄ Λυκείου</div>
+<h1>Διαδραστικές δραστηριότητες</h1>
+<p>Διάλεξε δραστηριότητα από κάτω.</p>
+</div></header>
+<main><div class="wrap" style="padding-top:40px">
+<div class="cards">
+<a class="card" id="6dentro" href="https://kpsarras.github.io/pliroforiki/kef6/#dentro"><b>Σχεδίασε από πάνω προς τα κάτω</b><span>Κεφάλαιο 6 · Δέντρο λειτουργιών</span></a>
+<a class="card" id="10fd" href="https://kpsarras.github.io/pliroforiki/kef10/#fd"><b>Συνάρτηση ή διαδικασία;</b><span>Κεφάλαιο 10 · Παιχνίδι ταξινόμησης</span></a>
+<a class="card" id="11lab" href="https://kpsarras.github.io/pliroforiki/kef11/#lab"><b>Εργαστήριο αντικειμένων</b><span>Κεφάλαιο 11 · Η φάρμα των ζώων</span></a>
+<a class="card" id="11tree" href="https://kpsarras.github.io/pliroforiki/kef11/#tree"><b>Χτίσε την ιεραρχία</b><span>Κεφάλαιο 11 · Κλάσεις και υποκλάσεις</span></a>
+<a class="card" id="11shapes" href="https://kpsarras.github.io/pliroforiki/kef11/#shapes"><b>Ένα μήνυμα, πολλές συμπεριφορές</b><span>Κεφάλαιο 11 · Πολυμορφισμός με σχήματα</span></a>
+<a class="card" id="13debug" href="https://kpsarras.github.io/pliroforiki/kef13/#debug"><b>Γίνε εσύ ο debugger</b><span>Κεφάλαιο 13 · Εκσφαλμάτωση βήμα βήμα</span></a>
+</div>
+</div></main>
+<footer>Κωνσταντίνος Ψαρράς · Καθηγητής Πληροφορικής · 2026–2027</footer>
+<script>
+// Τα QR του βιβλίου έχουν ?n=<id> (π.χ. ?n=11lab)· αν το id υπάρχει, ανοίγει κατευθείαν η δραστηριότητα
+const n=new URLSearchParams(location.search).get("n");
+const card=n&&document.getElementById(n);
+if(card&&card.classList.contains("card"))location.replace(card.href);
+</script>
+</body></html>
