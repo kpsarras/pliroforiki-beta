@@ -1,4 +1,4 @@
-/* Μέντωρ-ΑΙ: η φιγούρα (κουκουβάγια με φούτερ, ακουστικά και αθλητικά).
+/* Άλγκο: η φιγούρα (κουκουβάγια με φούτερ, ακουστικά και αθλητικά).
    Όλα σε SVG, χωρίς εικόνες και βιβλιοθήκες. Κάθε μέλος κινείται με «ελατήριο», ώστε οι
    διαθέσεις να περνούν ομαλά η μία στην άλλη.
 
@@ -180,7 +180,7 @@ class Fig {
     this.still(); kick();
   }
   tappable() {
-    const h = this.host; h.classList.add("tap"); h.tabIndex = 0; h.setAttribute("role", "button"); h.setAttribute("aria-label", "Μέντωρ-ΑΙ: πάτησέ με");
+    const h = this.host; h.classList.add("tap"); h.tabIndex = 0; h.setAttribute("role", "button"); h.setAttribute("aria-label", "Άλγκο: πάτησέ με");
     const b = this.bubble = document.createElement("div"); b.className = "mentor-say"; b.setAttribute("aria-live", "polite"); h.appendChild(b);
     const tricks = ["spin", "dance", "wink", "happy"]; let n = 0;
     const go = () => { if (this.name === "think") return;
