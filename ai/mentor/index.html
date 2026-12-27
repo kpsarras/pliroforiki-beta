@@ -24,8 +24,7 @@
   button { font:inherit; cursor:pointer; }
   .hidden { display:none !important; }
   .muted { color:var(--muted); }
-  .av { flex:none; width:2.4em; height:2.4em; border-radius:50%; background:var(--grad); display:grid; place-items:center; }
-  .av svg { width:76%; height:76%; }   /* κουκουβάγια: λίγο μεγαλύτερη */
+  .av { flex:none; width:3em; height:2.45em; }
   /* κεφαλίδα */
   header { background:var(--surface); border-bottom:1px solid var(--border); padding:8px 12px; flex:none; }
   .hrow { display:flex; align-items:center; gap:10px; max-width:860px; margin:0 auto; }
@@ -36,10 +35,12 @@
           font-size:.85em; font-weight:600; white-space:nowrap; }
   .hbtn:hover { border-color:var(--accent); color:var(--accent); }
   /* συζήτηση */
-  #chat { flex:1; overflow-y:auto; }
+  #chat { flex:1; overflow-y:auto; overflow-x:hidden; }
   #list { max-width:860px; margin:0 auto; padding:16px 14px 8px; display:flex; flex-direction:column; gap:14px; }
   .welcome { text-align:center; padding:18px 4px 6px; }
-  .welcome .av { width:4.6em; height:4.6em; margin:0 auto 10px; }
+  .welcome .av { width:184px; height:230px; margin:34px auto 8px; }
+  @media (max-height:760px) { .welcome .av { width:132px; height:165px; } }
+  @media (max-height:690px) { .welcome { padding-top:0; } .welcome .av { width:88px; height:110px; margin:16px auto 4px; } }
   .welcome h2 { margin:0 0 6px; font-size:1.45em; }
   .welcome p { margin:0 auto 14px; max-width:560px; color:var(--muted); }
   .sugg { display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left; }
@@ -58,7 +59,9 @@
          white-space:pre-wrap; word-wrap:break-word; line-height:1.45; }
   .att { display:inline-block; margin-top:6px; background:rgba(255,255,255,.18); border-radius:8px; padding:2px 8px; font-size:.8em; }
   .bot { display:flex; gap:10px; align-items:flex-start; }
-  .bot .av { width:2em; height:2em; }
+  .bot .av { width:2.9em; height:2.4em; }
+  .bot .av.full { width:92px; height:115px; margin:14px 6px 0; }
+  .bot.think { align-items:center; }
   .bot > div:not(.av) { flex:1; min-width:0; }
   .card { background:var(--surface); border:1px solid var(--border); border-radius:5px 18px 18px 18px; padding:.8em 1.1em; line-height:1.6;
           overflow-wrap:anywhere; }
@@ -125,37 +128,12 @@
   #menu button { display:block; width:100%; text-align:left; background:none; border:0; color:var(--text); padding:.5em .8em; border-radius:8px; font-size:.9em; }
   #menu button:hover { background:var(--surface2); }
   header { position:relative; }
-/* 16/12/2026: Μέντωρ-ΑΙ, κουκουβάγια με κίνηση: ανοιγοκλείνει τα μάτια, κοιτάζει γύρω, τινάζει τα αυτάκια,
-   χαιρετά με τη φτερούγα, γέρνει το κεφάλι, σκέφτεται κοιτάζοντας ψηλά και χοροπηδά όταν φέρνει την απάντηση */
-.ow-pup{animation:owlook 9s ease-in-out infinite,owpb 4.5s step-end infinite}
-.ow-lid{opacity:0;animation:owlb 4.5s step-end infinite}
-@keyframes owpb{0%{opacity:1}94%{opacity:0}97%{opacity:1}}
-@keyframes owlb{0%{opacity:0}94%{opacity:1}97%{opacity:0}}
-@keyframes owlook{0%,62%,100%{transform:translate(0,0)}65%,73%{transform:translate(-.75px,0)}77%,86%{transform:translate(.75px,0)}}
-.ow-tl{transform-origin:7.6px 6.2px;animation:owtl 5.5s ease-in-out infinite}
-.ow-tr{transform-origin:16.4px 6.2px;animation:owtr 5.5s ease-in-out infinite}
-@keyframes owtl{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-14deg)}95%{transform:rotate(8deg)}}
-@keyframes owtr{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(14deg)}95%{transform:rotate(-8deg)}}
-.ow-wl{transform-origin:6.4px 11.6px}.ow-wr{transform-origin:17.6px 11.6px}
-.welcome .av{animation:owbob 3.2s ease-in-out infinite}
-.welcome .av svg{transform-origin:50% 70%;animation:owtilt 7s ease-in-out 2.5s infinite}
-.welcome .av .ow-wr,#hav:hover .ow-wr{animation:owwave 1.6s ease-in-out .3s 2}
-@keyframes owbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes owtilt{0%,85%,100%{transform:rotate(0)}15%,32%{transform:rotate(9deg)}48%,65%{transform:rotate(-7deg)}}
-@keyframes owwave{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-65deg)}50%{transform:rotate(-30deg)}}
-.bot.think .av svg{animation:owsway 1.2s ease-in-out infinite;transform-origin:50% 80%}
-.bot.think .av .ow-pup{animation:owroll 1.6s linear infinite}
-.bot.think .av .ow-lid{animation:none}
-.bot.think .av .ow-wl{animation:owfl .45s ease-in-out infinite}
-.bot.think .av .ow-wr{animation:owfr .45s ease-in-out infinite}
-@keyframes owsway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-@keyframes owroll{0%,100%{transform:translate(.7px,-.55px)}25%{transform:translate(0,-.9px)}50%{transform:translate(-.7px,-.55px)}75%{transform:translate(0,-.3px)}}
-@keyframes owfl{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
-@keyframes owfr{0%,100%{transform:rotate(0)}50%{transform:rotate(-20deg)}}
-.bot.hop .av{animation:owhop .7s ease-out 1}
-.bot.hop .av .ow-wl{animation:owfl .35s ease-in-out 2}.bot.hop .av .ow-wr{animation:owfr .35s ease-in-out 2}
-@keyframes owhop{0%,100%{transform:translateY(0)}35%{transform:translateY(-6px)}60%{transform:translateY(0)}75%{transform:translateY(-2px)}}
-@media (prefers-reduced-motion:reduce){.ow-pup,.ow-tl,.ow-tr,.ow-wl,.ow-wr,.welcome .av,.welcome .av svg,.bot.think .av svg,.bot.hop .av{animation:none!important}.ow-lid{animation:none!important;opacity:0}}
+/* 28/12/2026: ο Μέντωρ-ΑΙ ολόσωμος, χωρίς κυκλάκι. Η φιγούρα και η κίνησή της είναι στο mentor.js */
+#pal { display:none; position:fixed; z-index:2; width:160px; height:200px; bottom:26px; left:calc(50% + 445px); }
+@media (min-width:1240px) and (min-height:560px) { body.talk #pal { display:block; } }
+.keytop { display:flex; gap:14px; align-items:flex-end; border-bottom:2px solid var(--border); margin-bottom:12px; }
+.keytop h3 { flex:1; margin:0 0 .5em; }
+#keypal { flex:none; width:118px; height:100px; }
   dialog::backdrop { background:rgba(10,10,30,.45); }
   /* 16/12/2026: «Το κλειδί μου» */
   #keybadge { font-size:.8em; padding:.25em .7em; border-radius:999px; background:#fff4d6; color:#7a5200; border:1px solid #f0d48a; white-space:nowrap; }
@@ -202,6 +180,8 @@
   </div>
 </div></div>
 
+<div id="pal"></div>
+
 <footer><div class="fwrap">
   <div id="warn" class="hidden"></div>
   <div class="quick" id="quick">
@@ -223,7 +203,7 @@
 </div></footer>
 
 <dialog id="byokdlg">
-  <h3 style="margin-top:0">🗝️ Το κλειδί μου</h3>
+  <div class="keytop"><h3>🗝️ Το κλειδί μου</h3><div id="keypal" aria-hidden="true"></div></div>
   <p class="muted" style="margin-top:0">Χρειάζεσαι λογαριασμό σε μία από τις παρακάτω εταιρείες AI. Αν είσαι μαθητής, ζήτησε από τον γονιό ή τον κηδεμόνα σου να βγάλει το κλειδί. Κάθε ερώτηση χρεώνεται στον λογαριασμό του, οπότε καλό είναι να ορίσει εκεί όριο εξόδων.</p>
   <label for="bk_provider">Εταιρεία (πάροχος)</label>
   <select id="bk_provider">
@@ -259,14 +239,19 @@
   <div style="text-align:right"><button class="hbtn" id="infoclose">Κλείσιμο</button></div>
 </dialog>
 
+<script src="mentor.js"></script>
 <script>
 const SERVER = "https://voithos-glossas.psarras-k.workers.dev";
 const $ = id => document.getElementById(id);
 function load(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function save(k,v){ try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k,v); } catch(e){} }
-const ROBOT = '<svg viewBox="0 0 24 24" fill="none"><g class="ow-tl"><path d="M7.6 6.4 6.3 2.9 9.7 5.2" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="ow-tr"><path d="M16.4 6.4 17.7 2.9 14.3 5.2" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="ow-wl"><path d="M6.2 11.4c-1.9.8-2.7 3.3-2 5.9.2.6.7.8 1.2.4 1.4-1.2 2.2-3 2.3-4.8" fill="white" fill-opacity=".9"/></g><g class="ow-wr"><path d="M17.8 11.4c1.9.8 2.7 3.3 2 5.9-.2.6-.7.8-1.2.4-1.4-1.2-2.2-3-2.3-4.8" fill="white" fill-opacity=".9"/></g><path d="M12 5c-3.9 0-6.6 2.6-6.6 6.6 0 4.9 2.9 8.6 6.6 8.6s6.6-3.7 6.6-8.6C18.6 7.6 15.9 5 12 5Z" fill="white" fill-opacity=".22" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.3 15.8c.7 2 1.6 3.1 2.7 3.1s2-1.1 2.7-3.1c-.8-.6-1.7-.9-2.7-.9s-1.9.3-2.7.9Z" fill="white" fill-opacity=".4"/><path d="M10.5 16.6l.5.4.5-.4M12.5 16.6l.5.4.5-.4M11.5 17.8l.5.4.5-.4" stroke="white" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.3c-1-1.5-2.5-2.1-3.9-1.8-1.6.4-2.7 2-2.5 3.8.2 2 1.9 3.5 4 3.6 1 .1 1.8-.3 2.4-.9.6.6 1.4 1 2.4.9 2.1-.1 3.8-1.6 4-3.6.2-1.8-.9-3.4-2.5-3.8-1.4-.3-2.9.3-3.9 1.8Z" fill="white" fill-opacity=".28"/><circle cx="7.6" cy="13.3" r=".75" fill="#F9A8D4" fill-opacity=".8"/><circle cx="16.4" cy="13.3" r=".75" fill="#F9A8D4" fill-opacity=".8"/><circle cx="9.3" cy="10.4" r="2.55" fill="white"/><circle cx="14.7" cy="10.4" r="2.55" fill="white"/><g class="ow-pup"><circle cx="9.3" cy="10.4" r="1.2" fill="#3B1A78"/><circle cx="9.75" cy="9.90" r=".42" fill="white"/><circle cx="14.7" cy="10.4" r="1.2" fill="#3B1A78"/><circle cx="15.15" cy="9.90" r=".42" fill="white"/></g><g class="ow-lid"><path d="M7.8 10.2q1.5 1.3 3 0" stroke="#3B1A78" stroke-width="1" stroke-linecap="round"/><path d="M13.2 10.2q1.5 1.3 3 0" stroke="#3B1A78" stroke-width="1" stroke-linecap="round"/></g><path d="M11.1 12.8h1.8L12 14.2Z" fill="#FBBF24" stroke="#FBBF24" stroke-width=".8" stroke-linejoin="round"/><path d="M10 20.5h1.6M12.4 20.5H14" stroke="#FBBF24" stroke-width="1.3" stroke-linecap="round"/></svg>';
 const SEND = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-$("hav").innerHTML = ROBOT; $("bigav").innerHTML = ROBOT; $("send").innerHTML = SEND;
+$("send").innerHTML = SEND;
+// η φιγούρα (mentor.js)· αν δεν φορτώσει, η σελίδα δουλεύει κανονικά χωρίς αυτήν
+const NOFIG = { mood(){ return this; }, look(){ return this; }, say(){ return this; } };
+const fig = (el, o) => window.Mentor ? Mentor.mount(el, o) : NOFIG;
+const HEAD = fig($("hav"), { crop:"head" }), BIG = fig($("bigav"), { tap:true }), PAL = fig($("pal"), { tap:true }), KEYPAL = fig($("keypal"), { crop:"peek" });
+const WIDE = matchMedia("(min-width:1240px) and (min-height:560px)");   // εκεί ο Μέντωρ στέκεται δίπλα στη συζήτηση
 const MODES = { hint:"💡 Υπόδειξη", error:"🐞 Εξήγησε το λάθος", explain:"🔍 Τι κάνει ο κώδικας;", free:"📘 Ερώτηση θεωρίας", ask:"💬 Ελεύθερη ερώτηση" };
 const CODE_MODES = ["hint", "error", "explain"];
 const PH = { hint:"Ρώτα για τον κώδικά σου — θα πάρεις υποδείξεις, όχι τη λύση…", error:"Τι δεν πάει καλά; (προαιρετικό)…",
@@ -310,6 +295,7 @@ function render(){
   $("keybadge").classList.toggle("hidden", !BYOK);
   $("byokstate").textContent = BYOK ? "· " + BK_LABEL[BYOK.provider] : "";
   if (BYOK) $("left").classList.add("hidden");
+  document.body.classList.toggle("talk", MSGS.length > 0 && !!BYOK);
   MSGS.forEach((m, i) => list.appendChild(m.role === "me" ? meEl(m) : aiEl(m, i)));
 }
 function meEl(m){
@@ -319,7 +305,7 @@ function meEl(m){
   return d;
 }
 function aiEl(m, i){
-  const d = document.createElement("div"); d.className = "msg bot" + (m.thinking ? " think" : "") + (m.hop ? " hop" : ""); m.hop = false;   // χοροπηδά μία φορά
+  const d = document.createElement("div"); d.className = "msg bot" + (m.thinking ? " think" : "");
   let body;
   if (m.thinking) body = '<span class="muted">Ο Μέντωρ-ΑΙ σκέφτεται</span><span class="dots"><i></i><i></i><i></i></span>';
   else if (m.error) body = "⚠️ " + esc(m.error);
@@ -330,8 +316,14 @@ function aiEl(m, i){
   let acts = "";
   if (!m.thinking && !m.error) acts = `<button data-a="copy" data-i="${i}">📋 Αντιγραφή</button><button data-a="again" data-i="${i}">↻ Άλλη εξήγηση</button>`;
   else if (m.error && m.retry) acts = `<button data-a="retry" data-i="${i}">↻ Δοκίμασε ξανά</button>`;
-  d.innerHTML = `<div class="av">${ROBOT}</div><div><div class="meta"><b>Μέντωρ-ΑΙ</b> · ${esc(MODES[m.mode] || "")}${m.byok ? ` · <span class="kb">🔑 ${esc(m.byok)}</span>` : ""}</div>` +
+  d.innerHTML = `<div class="av" aria-hidden="true"></div><div><div class="meta"><b>Μέντωρ-ΑΙ</b> · ${esc(MODES[m.mode] || "")}${m.byok ? ` · <span class="kb">🔑 ${esc(m.byok)}</span>` : ""}</div>` +
     `<div class="card${m.error ? " err" : ""}">${body}${src}${note}</div><div class="acts">${acts}</div></div>`;
+  // όσο σκέφτεται φαίνεται ολόσωμος με το λάπτοπ· μετά μόνο το κεφάλι, και κινείται μόνο στο τελευταίο μήνυμα
+  const av = d.querySelector(".av"), full = m.thinking && !WIDE.matches, f = fig(av, { crop: full ? "full" : "head", live: i === MSGS.length - 1 });
+  av.classList.toggle("full", full);
+  if (m.thinking) f.mood("think");
+  else if (m.hop) { f.mood(m.error ? "oops" : "happy", 2400); m.hop = false; }
+  else if (m.error) f.mood("oops");
   return d;
 }
 function scrollToEl(el){ if (el) $("chat").scrollTop = Math.max(0, el.offsetTop - $("chat").offsetTop - 10); }
@@ -383,12 +375,12 @@ function ask(label = ""){
 }
 async function send(ai){
   Object.assign(ai, { thinking: true, error: "", text: "", sources: [], note: "", retry: false });
-  BUSY = true; $("send").disabled = true;
+  BUSY = true; $("send").disabled = true; PAL.mood("think"); HEAD.mood("think");
   render(); scrollToEl(lastMsgEl().previousElementSibling);
   try {
     const r = await fetch(SERVER + "/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...ai.data, byok: BYOK }) });
     const d = await r.json().catch(() => ({}));
-    ai.thinking = false; ai.hop = true;
+    ai.thinking = false;
     if (!r.ok) {
       ai.error = d.error || "Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο."; ai.retry = true;
       if (r.status === 401) ai.error = "Ο server του Μέντωρ-ΑΙ δεν δέχεται ακόμη ερωτήσεις μόνο με κλειδί. Δοκίμασε ξανά αργότερα.";
@@ -399,7 +391,8 @@ async function send(ai){
   } catch (e) {
     Object.assign(ai, { thinking: false, error: "Δεν υπάρχει σύνδεση με τον βοηθό. Έλεγξε το ίντερνετ σου.", retry: true });
   }
-  BUSY = false; $("send").disabled = false;
+  BUSY = false; $("send").disabled = false; ai.hop = true;
+  PAL.mood(ai.error ? "oops" : "happy", ai.error ? 5000 : 2400); HEAD.mood(ai.error ? "oops" : "happy", 2400);
   persist(); render(); scrollToEl(lastMsgEl());
 }
 
@@ -470,7 +463,17 @@ function setZoom(z){ Z = Math.min(2, Math.max(0.8, Math.round(z * 10) / 10)); do
 setZoom(Z);
 $("zm").onclick = () => setZoom(Z - 0.1);
 $("zp").onclick = () => setZoom(Z + 0.1);
+// ο Μέντωρ χαιρετά, κοιτάζει εκεί που γράφεις και κλείνει τα μάτια όταν βάζεις το κλειδί σου
+["question", "code"].forEach(id => {
+  $(id).addEventListener("focus", () => [HEAD, BIG, PAL].forEach(f => f.look($(id))));
+  $(id).addEventListener("blur", () => [HEAD, BIG, PAL].forEach(f => f.look(null)));
+});
+$("code").addEventListener("paste", () => [BIG, PAL].forEach(f => f.mood("wink", 1500).say("Ωραία, για να δούμε…")));
+function keyPal(){ KEYPAL.mood(document.activeElement !== $("bk_key") ? "idle" : $("bk_key").type === "password" ? "shy" : "peek"); }
+$("bk_key").addEventListener("focus", keyPal); $("bk_key").addEventListener("blur", () => KEYPAL.mood("idle"));
+$("bk_show").addEventListener("click", () => KEYPAL.mood($("bk_key").type === "password" ? "shy" : "peek", 2500));
 setMode("hint"); render(); grow();
+BIG.mood("wave", 2600); if (MSGS.length) PAL.mood("wave", 2200);
 if (MSGS.length) scrollToEl(lastMsgEl());
 </script>
 </body>
