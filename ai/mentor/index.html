@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4F46E5">
-<title>Μέντωρ-ΑΙ · Algoclass</title>
-<meta name="description" content="Ο Μέντωρ-ΑΙ, ο βοηθός ΓΛΩΣΣΑΣ της Πληροφορικής Γ΄ Λυκείου, με δικό σου κλειδί API.">
+<title>Άλγκο · Algoclass</title>
+<meta name="description" content="Ο Άλγκο, ο βοηθός ΓΛΩΣΣΑΣ της Πληροφορικής Γ΄ Λυκείου, με δικό σου κλειδί API.">
 <link rel="icon" href="../../icons/icon-192.png">
 <style>
   :root { --bg:#EEF0F6; --surface:#fff; --surface2:#F6F7FB; --border:#E2E5EE; --text:#171A23; --muted:#5B6170;
@@ -128,7 +128,7 @@
   #menu button { display:block; width:100%; text-align:left; background:none; border:0; color:var(--text); padding:.5em .8em; border-radius:8px; font-size:.9em; }
   #menu button:hover { background:var(--surface2); }
   header { position:relative; }
-/* 28/12/2026: ο Μέντωρ-ΑΙ ολόσωμος, χωρίς κυκλάκι. Η φιγούρα και η κίνησή της είναι στο mentor.js */
+/* 28/12/2026: ο Άλγκο ολόσωμος, χωρίς κυκλάκι. Η φιγούρα και η κίνησή της είναι στο mentor.js */
 #pal { display:none; position:fixed; z-index:2; width:160px; height:200px; bottom:26px; left:calc(50% + 445px); }
 @media (min-width:1240px) and (min-height:560px) { body.talk #pal { display:block; } }
 .keytop { display:flex; gap:14px; align-items:flex-end; border-bottom:2px solid var(--border); margin-bottom:12px; }
@@ -149,7 +149,7 @@
 <header>
   <div class="hrow">
     <div class="av" id="hav"></div>
-    <div class="htxt"><b>Μέντωρ-ΑΙ</b><span><a href="../../" style="color:inherit">Algoclass</a> · Βοηθός ΓΛΩΣΣΑΣ · Πληροφορική Γ΄ Λυκείου</span></div>
+    <div class="htxt"><b>Άλγκο</b><span><a href="../../" style="color:inherit">Algoclass</a> · Βοηθός ΓΛΩΣΣΑΣ · Πληροφορική Γ΄ Λυκείου</span></div>
     <span id="left" class="hidden"></span>
     <span id="keybadge" class="hidden" title="Οι ερωτήσεις χρεώνονται στο δικό σου κλειδί, χωρίς ημερήσιο όριο">🔑 δικό σου κλειδί</span>
     <button class="hbtn sq" id="newchat" title="Νέα συζήτηση: καθαρίζει τη συζήτηση" aria-label="Νέα συζήτηση">✚</button>
@@ -166,11 +166,11 @@
 <div id="chat"><div id="list">
   <div class="welcome" id="welcome">
     <div class="av" id="bigav"></div>
-    <h2>Γεια! Είμαι ο Μέντωρ-ΑΙ.</h2>
+    <h2>Γεια! Είμαι ο Άλγκο.</h2>
     <p>Επικόλλησε τον κώδικά σου με το 📄 και πάτα ένα από τα κουμπιά κάτω.<br>Ή γράψε ό,τι θέλεις για το μάθημα.</p>
     <div class="login hidden" id="login">
       <b>🗝️ Βάλε το δικό σου κλειδί AI</b>
-      <div class="muted" style="font-size:.9em;margin:6px 0 12px">Ο Μέντωρ-ΑΙ δουλεύει με κλειδί API από εταιρεία τεχνητής νοημοσύνης. Το βάζεις μία φορά και μένει σε αυτή τη συσκευή. Οι ερωτήσεις χρεώνονται στον λογαριασμό του κλειδιού.</div>
+      <div class="muted" style="font-size:.9em;margin:6px 0 12px">Ο Άλγκο δουλεύει με κλειδί API από εταιρεία τεχνητής νοημοσύνης. Το βάζεις μία φορά και μένει σε αυτή τη συσκευή. Οι ερωτήσεις χρεώνονται στον λογαριασμό του κλειδιού.</div>
       <button class="hbtn" id="enter" style="background:var(--grad);color:#fff;border:0;padding:.5em 1.4em">Βάλε κλειδί</button>
     </div>
     <div class="try" id="sugg"><span class="muted">Δοκίμασε:</span>
@@ -220,7 +220,7 @@
   <label for="bk_model">Μοντέλο <span class="muted" style="font-weight:400">(προαιρετικό)</span></label>
   <input id="bk_model" spellcheck="false">
   <div id="bk_gem" class="note warnnote hidden">⚠ Οι όροι της Google για το Gemini API δεν επιτρέπουν χρήση από άτομα κάτω των 18. Χρησιμοποίησέ το μόνο αν είσαι ενήλικας, και με κλειδί που έχει ενεργή χρέωση, γιατί αυτό ζητά η Google στην Ευρώπη.</div>
-  <div class="note">🔒 Το κλειδί μένει <b>μόνο σε αυτή τη συσκευή</b>. Με κάθε ερώτηση περνά από τον server του Μέντωρ-ΑΙ προς την εταιρεία που διάλεξες και δεν αποθηκεύεται πουθενά. Μη το βάζεις σε υπολογιστή που χρησιμοποιούν κι άλλοι.</div>
+  <div class="note">🔒 Το κλειδί μένει <b>μόνο σε αυτή τη συσκευή</b>. Με κάθε ερώτηση περνά από τον server του Άλγκο προς την εταιρεία που διάλεξες και δεν αποθηκεύεται πουθενά. Μη το βάζεις σε υπολογιστή που χρησιμοποιούν κι άλλοι.</div>
   <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">
     <button class="hbtn" id="bk_remove">🗑 Αφαίρεση κλειδιού</button>
     <button class="hbtn" id="bk_cancel">Άκυρο</button>
@@ -230,12 +230,12 @@
 
 <dialog id="info">
   <h3 style="margin-top:0">ℹ️ Πληροφορίες &amp; απόρρητο</h3>
-  <p><b>Τι είναι.</b> Ο Μέντωρ-ΑΙ, ο Βοηθός ΓΛΩΣΣΑΣ, είναι πρόγραμμα τεχνητής νοημοσύνης (μοντέλο της εταιρείας AI που διάλεξες), όχι άνθρωπος. Βοηθά μόνο στο μάθημα της Πληροφορικής Γ΄ Λυκείου, με βάση την εξεταστέα ύλη του μαθήματος. Μπορεί να κάνει λάθη: έλεγχε πάντα ό,τι σου λέει με τη θεωρία του μαθήματος και ρώτα τον καθηγητή σου.</p>
+  <p><b>Τι είναι.</b> Ο Άλγκο, ο Βοηθός ΓΛΩΣΣΑΣ, είναι πρόγραμμα τεχνητής νοημοσύνης (μοντέλο της εταιρείας AI που διάλεξες), όχι άνθρωπος. Βοηθά μόνο στο μάθημα της Πληροφορικής Γ΄ Λυκείου, με βάση την εξεταστέα ύλη του μαθήματος. Μπορεί να κάνει λάθη: έλεγχε πάντα ό,τι σου λέει με τη θεωρία του μαθήματος και ρώτα τον καθηγητή σου.</p>
   <p><b>Πώς χρησιμοποιείται.</b> Βάζεις ένα κλειδί API δικό σου ή του γονιού σου. Δεν χρειάζεται κωδικός και δεν υπάρχει ημερήσιο όριο από εμάς· ισχύουν τα όρια και οι χρεώσεις της εταιρείας του κλειδιού. Ο βοηθός θυμάται τις 2 τελευταίες ερωτήσεις της συζήτησης· το «✚» (νέα συζήτηση) τις σβήνει.</p>
-  <p><b>Τι στοιχεία κρατάμε.</b> Δεν ζητάμε και δεν αποθηκεύουμε όνομα, email ή τηλέφωνο. Το κλειδί σου φυλάγεται μόνο σε αυτή τη συσκευή. Με κάθε ερώτηση περνά από τον server του Μέντωρ-ΑΙ προς την εταιρεία που διάλεξες και δεν αποθηκεύεται εκεί.</p>
+  <p><b>Τι στοιχεία κρατάμε.</b> Δεν ζητάμε και δεν αποθηκεύουμε όνομα, email ή τηλέφωνο. Το κλειδί σου φυλάγεται μόνο σε αυτή τη συσκευή. Με κάθε ερώτηση περνά από τον server του Άλγκο προς την εταιρεία που διάλεξες και δεν αποθηκεύεται εκεί.</p>
   <p>Η συζήτηση φυλάγεται μόνο σε αυτή τη συσκευή. Ο κώδικας και η ερώτησή σου στέλνονται στην εταιρεία AI του κλειδιού σου για να παραχθεί η απάντηση, μέσα από server της Cloudflare. <b>Γι' αυτό μη γράφεις ποτέ προσωπικά στοιχεία.</b></p>
   <p><b>Αν κάτι σε απασχολεί</b> σε σχέση με τον βοηθό, μίλησε με τον καθηγητή σου. Αν κάτι σε στενοχωρεί ή σε φοβίζει, μίλησε με τον γονιό ή τον κηδεμόνα σου ή με άλλον ενήλικα που εμπιστεύεσαι.</p>
-  <p class="muted">Μέντωρ-ΑΙ · Βοηθός ΓΛΩΣΣΑΣ</p>
+  <p class="muted">Άλγκο · Βοηθός ΓΛΩΣΣΑΣ</p>
   <div style="text-align:right"><button class="hbtn" id="infoclose">Κλείσιμο</button></div>
 </dialog>
 
@@ -248,10 +248,11 @@ function save(k,v){ try { v === null ? localStorage.removeItem(k) : localStorage
 const SEND = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $("send").innerHTML = SEND;
 // η φιγούρα (mentor.js)· αν δεν φορτώσει, η σελίδα δουλεύει κανονικά χωρίς αυτήν
+const NAME = t => String(t || "").replace(/Μέντωρ(?:[-\u2011 ](?:ΑΙ|AI))?/g, "Άλγκο");   // ο server λέει ακόμη το παλιό όνομα του βοηθού
 const NOFIG = { mood(){ return this; }, look(){ return this; }, say(){ return this; } };
 const fig = (el, o) => window.Mentor ? Mentor.mount(el, o) : NOFIG;
 const HEAD = fig($("hav"), { crop:"head" }), BIG = fig($("bigav"), { tap:true }), PAL = fig($("pal"), { tap:true }), KEYPAL = fig($("keypal"), { crop:"peek" });
-const WIDE = matchMedia("(min-width:1240px) and (min-height:560px)");   // εκεί ο Μέντωρ στέκεται δίπλα στη συζήτηση
+const WIDE = matchMedia("(min-width:1240px) and (min-height:560px)");   // εκεί ο Άλγκο στέκεται δίπλα στη συζήτηση
 const MODES = { hint:"💡 Υπόδειξη", error:"🐞 Εξήγησε το λάθος", explain:"🔍 Τι κάνει ο κώδικας;", free:"📘 Ερώτηση θεωρίας", ask:"💬 Ελεύθερη ερώτηση" };
 const CODE_MODES = ["hint", "error", "explain"];
 const PH = { hint:"Ρώτα για τον κώδικά σου — θα πάρεις υποδείξεις, όχι τη λύση…", error:"Τι δεν πάει καλά; (προαιρετικό)…",
@@ -307,7 +308,7 @@ function meEl(m){
 function aiEl(m, i){
   const d = document.createElement("div"); d.className = "msg bot" + (m.thinking ? " think" : "");
   let body;
-  if (m.thinking) body = '<span class="muted">Ο Μέντωρ-ΑΙ σκέφτεται</span><span class="dots"><i></i><i></i><i></i></span>';
+  if (m.thinking) body = '<span class="muted">Ο Άλγκο σκέφτεται</span><span class="dots"><i></i><i></i><i></i></span>';
   else if (m.error) body = "⚠️ " + esc(m.error);
   else body = md(m.text || "") + (m.truncated ? '<p class="muted">(Η απάντηση κόπηκε· ρώτα κάτι πιο συγκεκριμένο.)</p>' : "");
   const src = SHOW_SOURCES && (m.sources || []).length ? '<div class="src">Δες στο βιβλίο: ' +
@@ -316,7 +317,7 @@ function aiEl(m, i){
   let acts = "";
   if (!m.thinking && !m.error) acts = `<button data-a="copy" data-i="${i}">📋 Αντιγραφή</button><button data-a="again" data-i="${i}">↻ Άλλη εξήγηση</button>`;
   else if (m.error && m.retry) acts = `<button data-a="retry" data-i="${i}">↻ Δοκίμασε ξανά</button>`;
-  d.innerHTML = `<div class="av" aria-hidden="true"></div><div><div class="meta"><b>Μέντωρ-ΑΙ</b> · ${esc(MODES[m.mode] || "")}${m.byok ? ` · <span class="kb">🔑 ${esc(m.byok)}</span>` : ""}</div>` +
+  d.innerHTML = `<div class="av" aria-hidden="true"></div><div><div class="meta"><b>Άλγκο</b> · ${esc(MODES[m.mode] || "")}${m.byok ? ` · <span class="kb">🔑 ${esc(m.byok)}</span>` : ""}</div>` +
     `<div class="card${m.error ? " err" : ""}">${body}${src}${note}</div><div class="acts">${acts}</div></div>`;
   // όσο σκέφτεται φαίνεται ολόσωμος με το λάπτοπ· μετά μόνο το κεφάλι, και κινείται μόνο στο τελευταίο μήνυμα
   const av = d.querySelector(".av"), full = m.thinking && !WIDE.matches, f = fig(av, { crop: full ? "full" : "head", live: i === MSGS.length - 1 });
@@ -382,10 +383,10 @@ async function send(ai){
     const d = await r.json().catch(() => ({}));
     ai.thinking = false;
     if (!r.ok) {
-      ai.error = d.error || "Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο."; ai.retry = true;
-      if (r.status === 401) ai.error = "Ο server του Μέντωρ-ΑΙ δεν δέχεται ακόμη ερωτήσεις μόνο με κλειδί. Δοκίμασε ξανά αργότερα.";
+      ai.error = NAME(d.error) || "Κάτι πήγε στραβά. Δοκίμασε ξανά σε λίγο."; ai.retry = true;
+      if (r.status === 401) ai.error = "Ο server του Άλγκο δεν δέχεται ακόμη ερωτήσεις μόνο με κλειδί. Δοκίμασε ξανά αργότερα.";
     } else {
-      Object.assign(ai, { text: d.answer || "", truncated: !!d.truncated, sources: d.sources || [], byok: d.byok ? d.byok.label : "" });
+      Object.assign(ai, { text: NAME(d.answer), truncated: !!d.truncated, sources: d.sources || [], byok: d.byok ? d.byok.label : "" });
       if (d.remaining != null && !d.byok) { $("left").textContent = d.remaining === 1 ? "⏳ 1 ερώτηση ακόμα σήμερα" : `⏳ ${d.remaining} ερωτήσεις ακόμα σήμερα`; $("left").classList.remove("hidden"); }
     }
   } catch (e) {
@@ -463,7 +464,7 @@ function setZoom(z){ Z = Math.min(2, Math.max(0.8, Math.round(z * 10) / 10)); do
 setZoom(Z);
 $("zm").onclick = () => setZoom(Z - 0.1);
 $("zp").onclick = () => setZoom(Z + 0.1);
-// ο Μέντωρ χαιρετά, κοιτάζει εκεί που γράφεις και κλείνει τα μάτια όταν βάζεις το κλειδί σου
+// ο Άλγκο χαιρετά, κοιτάζει εκεί που γράφεις και κλείνει τα μάτια όταν βάζεις το κλειδί σου
 ["question", "code"].forEach(id => {
   $(id).addEventListener("focus", () => [HEAD, BIG, PAL].forEach(f => f.look($(id))));
   $(id).addEventListener("blur", () => [HEAD, BIG, PAL].forEach(f => f.look(null)));
