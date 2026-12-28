@@ -99,6 +99,8 @@
   .codebar button:hover { background:var(--surface2); color:var(--text); }
   #codewrap textarea { width:100%; margin-top:4px; min-height:9em; max-height:40vh; resize:vertical; font-family:Consolas,"Cascadia Mono",monospace;
                        font-size:.9em; background:var(--code); color:#E7E9EF; border:0; border-radius:12px; padding:10px; }
+  #codewrap #exercise { width:100%; margin-top:4px; font:inherit; font-size:.9em; line-height:1.4; resize:vertical; min-height:2.3em; max-height:30vh; background:var(--surface2);
+              color:var(--text); border:1px solid var(--border); border-radius:10px; padding:.4em .7em; }
   .irow { display:flex; gap:8px; align-items:center; }
   #question { flex:1; font:inherit; border:0; outline:0; resize:none; background:transparent; color:var(--text); padding:6px 2px;
               line-height:1.45; max-height:9em; }
@@ -191,7 +193,9 @@
   </div>
   <div class="composer">
     <div id="codewrap" class="hidden"><div class="codebar"><span class="muted">📄 Ο κώδικάς σου στέλνεται μαζί με την ερώτηση</span>
-      <button id="codefold" title="Μάζεμα">▾ Μάζεμα</button><button id="codeoff" title="Χωρίς κώδικα">✕ Χωρίς κώδικα</button></div><textarea id="code" spellcheck="false" placeholder="Επικόλλησε εδώ τον κώδικά σου (ΓΛΩΣΣΑ ή ψευδογλώσσα)…"></textarea></div>
+      <button id="codefold" title="Μάζεμα">▾ Μάζεμα</button><button id="codeoff" title="Χωρίς κώδικα">✕ Χωρίς κώδικα</button></div>
+      <textarea id="exercise" rows="1" maxlength="1500" aria-label="Άσκηση που λύνεις (προαιρετικό)" placeholder="Ποια άσκηση λύνεις; Αριθμός ή εκφώνηση (προαιρετικό)"></textarea>
+      <textarea id="code" spellcheck="false" placeholder="Επικόλλησε εδώ τον κώδικά σου (ΓΛΩΣΣΑ ή ψευδογλώσσα)…"></textarea></div>
     <div class="irow">
       <textarea id="question" rows="1" placeholder="…ή γράψε τη δική σου ερώτηση"></textarea>
       <button class="chip" id="codechip" title="Ο κώδικάς σου (επικόλληση)">📄</button>
@@ -232,6 +236,7 @@
   <h3 style="margin-top:0">ℹ️ Πληροφορίες &amp; απόρρητο</h3>
   <p><b>Τι είναι.</b> Ο Άλγκο, ο Βοηθός ΓΛΩΣΣΑΣ, είναι πρόγραμμα τεχνητής νοημοσύνης (μοντέλο της εταιρείας AI που διάλεξες), όχι άνθρωπος. Βοηθά μόνο στο μάθημα της Πληροφορικής Γ΄ Λυκείου, με βάση την εξεταστέα ύλη του μαθήματος. Μπορεί να κάνει λάθη: έλεγχε πάντα ό,τι σου λέει με τη θεωρία του μαθήματος και ρώτα τον καθηγητή σου.</p>
   <p><b>Πώς χρησιμοποιείται.</b> Βάζεις ένα κλειδί API δικό σου ή του γονιού σου. Δεν χρειάζεται κωδικός και δεν υπάρχει ημερήσιο όριο από εμάς· ισχύουν τα όρια και οι χρεώσεις της εταιρείας του κλειδιού. Ο βοηθός θυμάται τις 2 τελευταίες ερωτήσεις της συζήτησης· το «✚» (νέα συζήτηση) τις σβήνει.</p>
+  <p><b>Όταν λύνεις άσκηση.</b> Γράψε ποια άσκηση λύνεις, βάλε τον κώδικά σου και πάτα «💡 Υπόδειξη». Στην αρχή παίρνεις μόνο υποδείξεις. Κάθε φορά που αλλάζεις τον κώδικα και τον ξαναστέλνεις μετρά ως νέα προσπάθεια, και από την 3η ο Άλγκο σού δίνει και τμήματα κώδικα, ποτέ όμως ολόκληρο το πρόγραμμα.</p>
   <p><b>Τι στοιχεία κρατάμε.</b> Δεν ζητάμε και δεν αποθηκεύουμε όνομα, email ή τηλέφωνο. Το κλειδί σου φυλάγεται μόνο σε αυτή τη συσκευή. Με κάθε ερώτηση περνά από τον server του Άλγκο προς την εταιρεία που διάλεξες και δεν αποθηκεύεται εκεί.</p>
   <p>Η συζήτηση φυλάγεται μόνο σε αυτή τη συσκευή. Ο κώδικας και η ερώτησή σου στέλνονται στην εταιρεία AI του κλειδιού σου για να παραχθεί η απάντηση, μέσα από server της Cloudflare. <b>Γι' αυτό μη γράφεις ποτέ προσωπικά στοιχεία.</b></p>
   <p><b>Αν κάτι σε απασχολεί</b> σε σχέση με τον βοηθό, μίλησε με τον καθηγητή σου. Αν κάτι σε στενοχωρεί ή σε φοβίζει, μίλησε με τον γονιό ή τον κηδεμόνα σου ή με άλλον ενήλικα που εμπιστεύεσαι.</p>
@@ -271,6 +276,26 @@ let MODE = "hint", BUSY = false, CODE_ON = false;
 let MSGS = [];   // {role:"me"|"ai", ...} — φυλάγεται στη συσκευή
 try { MSGS = JSON.parse(load("vgs_chat") || "[]").filter(m => m && !m.thinking); } catch (e) { MSGS = []; }
 
+// 28/12/2026: σταδιακή βοήθεια. Μετράμε πόσες διαφορετικές εκδοχές του κώδικα έστειλε ο μαθητής για την ίδια άσκηση·
+// ο server δίνει τμήματα κώδικα από την 3η και μετά. Φυλάγεται μόνο στη συσκευή.
+let TASK = { ex: "", tries: [] };   // tries: οι εκδοχές, χωρίς κενά, τόνους και σχόλια
+try { const t = JSON.parse(load("vgs_task") || "null"); if (t && Array.isArray(t.tries)) TASK = { ex: String(t.ex || ""), tries: t.tries.map(String) }; } catch (e) {}
+const codeLines = c => c.split("\n").map(l => l.replace(/!.*$/, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/\s+/g, "")).filter(Boolean);
+const COMMON = /^(ΠΡΟΓΡΑΜΜΑ.*|ΑΛΓΟΡΙΘΜΟΣ.*|ΜΕΤΑΒΛΗΤΕΣ|ΣΤΑΘΕΡΕΣ|ΑΡΧΗ|ΑΡΧΗ_ΕΠΑΝΑΛΗΨΗΣ|ΑΛΛΙΩΣ|ΤΕΛΟΣ.*)$/;
+// άλλο πρόγραμμα = καμία σχεδόν κοινή γραμμή με το προηγούμενο (χρειάζεται μόνο όταν δεν έχει γράψει ποια άσκηση λύνει)
+function otherProgram(a, b){
+  const f = t => new Set(t.split("\n").filter(l => !COMMON.test(l))), A = f(a), B = f(b), n = Math.min(A.size, B.size);
+  return n >= 3 && [...A].filter(l => B.has(l)).length / n < 0.2;
+}
+// η κατάσταση ΑΝ σταλεί αυτός ο κώδικας (γράφεται μόνο όταν έρθει απάντηση)
+function nextTask(ex, code){
+  const c = codeLines(code).join("\n"), last = TASK.tries[TASK.tries.length - 1];
+  let tries = TASK.ex === ex ? TASK.tries : [];
+  if (c && !ex && last && otherProgram(last, c)) tries = [];
+  const same = !!c && tries.includes(c);
+  return { task: { ex, tries: c && !same ? [...tries, c].slice(-20) : tries }, same };
+}
+
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function md(text){
   const blocks = [];
@@ -302,7 +327,7 @@ function render(){
 function meEl(m){
   const d = document.createElement("div"); d.className = "msg me";
   d.innerHTML = `<div class="bub">${esc(m.shown || m.label || "(δες τον κώδικά μου)")}` +
-    (m.codeLines ? `<br><span class="att">📄 Κώδικας · ${m.codeLines} γραμμές</span>` : "") + "</div>";
+    (m.codeLines ? `<br><span class="att">📄 Κώδικας · ${m.codeLines} γραμμές${m.tries ? ` · προσπάθεια ${m.tries}` : ""}</span>` : "") + "</div>";
   return d;
 }
 function aiEl(m, i){
@@ -364,11 +389,18 @@ function ask(label = ""){
   if (!BYOK) { openKey(); return; }
   const code = CODE_ON ? $("code").value.trim() : "";
   const question = $("question").value.trim();
-  if (!code && !question) { warn("Γράψε μια ερώτηση (ή πρόσθεσε τον κώδικά σου με το «📄 Ο κώδικάς μου»)."); return; }
+  const exercise = CODE_ON && (MODE === "hint" || MODE === "ask") ? $("exercise").value.trim() : "";
+  if (!code && !question && !exercise) { warn("Γράψε μια ερώτηση (ή πρόσθεσε τον κώδικά σου με το «📄 Ο κώδικάς μου»)."); return; }
   warn("");
   const data = { code: code.slice(0, 6000), question: question.slice(0, 1000), mode: MODE, history: history() };
-  MSGS.push({ role: "me", mode: MODE, shown: question, label, codeLines: code ? code.split("\n").filter(l => l.trim()).length : 0 });
-  const ai = { role: "ai", mode: MODE, data };
+  let next = null;
+  if ((MODE === "hint" || MODE === "ask") && (code || exercise)) {
+    next = nextTask(exercise, code);
+    Object.assign(data, { exercise, tries: next.task.tries.length, same: next.same });
+  }
+  MSGS.push({ role: "me", mode: MODE, shown: question, label: code ? label : exercise ? "Πώς να ξεκινήσω;" : label, tries: next ? next.task.tries.length : 0,
+              codeLines: code ? code.split("\n").filter(l => l.trim()).length : 0 });
+  const ai = { role: "ai", mode: MODE, data, task: next && next.task };
   MSGS.push(ai);
   $("question").value = ""; grow();
   if (CODE_ON) setCode(true, false);       // μαζεύει το πλαίσιο κώδικα (μένει επιλεγμένος)
@@ -387,6 +419,8 @@ async function send(ai){
       if (r.status === 401) ai.error = "Ο server του Άλγκο δεν δέχεται ακόμη ερωτήσεις μόνο με κλειδί. Δοκίμασε ξανά αργότερα.";
     } else {
       Object.assign(ai, { text: NAME(d.answer), truncated: !!d.truncated, sources: d.sources || [], byok: d.byok ? d.byok.label : "" });
+      if (ai.task) { TASK = ai.task; save("vgs_task", JSON.stringify(TASK)); ai.task = null; }
+      if (d.help && d.help.tries < d.help.codeFrom) ai.note = (d.help.tries ? "💪 Άλλαξε τον κώδικά σου και ξαναστείλε τον." : "💪 Γράψε τις πρώτες γραμμές και στείλε τες.") + ` Από την ${d.help.codeFrom}η προσπάθεια σού δίνω και τμήματα κώδικα.`;
       if (d.remaining != null && !d.byok) { $("left").textContent = d.remaining === 1 ? "⏳ 1 ερώτηση ακόμα σήμερα" : `⏳ ${d.remaining} ερωτήσεις ακόμα σήμερα`; $("left").classList.remove("hidden"); }
     }
   } catch (e) {
@@ -411,7 +445,8 @@ $("list").addEventListener("click", e => {
 // τα τρία κουμπιά «ένα κλικ»: στέλνουν αμέσως τον κώδικα (και ό,τι έχεις γράψει)
 $("quick").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || BUSY) return;
-  if (!$("code").value.trim()) { setCode(true); warn("Επικόλλησε πρώτα τον κώδικά σου εδώ και πάτα ξανά το κουμπί."); return; }
+  const start = b.dataset.m === "hint" && CODE_ON && $("exercise").value.trim();   // μόνο άσκηση, χωρίς κώδικα: σχέδιο για να ξεκινήσει
+  if (!$("code").value.trim() && !start) { setCode(true); warn("Επικόλλησε πρώτα τον κώδικά σου εδώ και πάτα ξανά το κουμπί."); return; }
   setMode(b.dataset.m); setCode(true, false); ask(b.querySelector("b").textContent);
 });
 $("more").onclick = e => { e.stopPropagation(); $("menu").classList.toggle("hidden"); };
@@ -428,7 +463,7 @@ $("question").addEventListener("keydown", e => {
   if (e.key === "Enter" && (e.ctrlKey || (desktop && !e.shiftKey))) { e.preventDefault(); ask(); }
 });
 $("enter").onclick = () => openKey();
-$("newchat").onclick = () => { if (BUSY) return; MSGS = []; persist(); warn(""); render(); $("question").focus(); };
+$("newchat").onclick = () => { if (BUSY) return; MSGS = []; persist(); TASK = { ex: "", tries: [] }; save("vgs_task", null); $("exercise").value = ""; warn(""); render(); $("question").focus(); };
 $("infolink").onclick = e => { e.preventDefault(); $("info").showModal(); };
 $("infoclose").onclick = () => $("info").close();
 // ζουμ (A− / A+), θυμάται την τιμή
@@ -473,6 +508,7 @@ $("code").addEventListener("paste", () => [BIG, PAL].forEach(f => f.mood("wink",
 function keyPal(){ KEYPAL.mood(document.activeElement !== $("bk_key") ? "idle" : $("bk_key").type === "password" ? "shy" : "peek"); }
 $("bk_key").addEventListener("focus", keyPal); $("bk_key").addEventListener("blur", () => KEYPAL.mood("idle"));
 $("bk_show").addEventListener("click", () => KEYPAL.mood($("bk_key").type === "password" ? "shy" : "peek", 2500));
+$("exercise").value = TASK.ex;
 setMode("hint"); render(); grow();
 BIG.mood("wave", 2600); if (MSGS.length) PAL.mood("wave", 2200);
 if (MSGS.length) scrollToEl(lastMsgEl());
