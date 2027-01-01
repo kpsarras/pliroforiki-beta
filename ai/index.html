@@ -44,7 +44,7 @@ footer{background:#b3122e;color:#fff;font-size:13.5px;padding:14px 16px;text-ali
 </div></header>
 <main><div class="wrap">
 <div class="cards">
-<a class="card p" id="pingko" href="mentor/"><div class="fig" id="fig" aria-hidden="true"></div>
+<a class="card p" id="pingko" href="algo/"><div class="fig" id="fig" aria-hidden="true"></div>
 <b>Άλγκο</b><span>Ο βοηθός ΓΛΩΣΣΑΣ. Βρίσκει μαζί σου το λάθος, σου δίνει υπόδειξη ή σου εξηγεί τον κώδικα, σύμφωνα με τη θεωρία του μαθήματος.</span>
 <div class="go">Ρώτα τον Άλγκο →</div></a>
 <a class="card" href="https://glossaplusplus.gr/diermineftis-glossas.html" target="_blank" rel="noopener"><div class="ic gl">++</div>
@@ -56,7 +56,7 @@ footer{background:#b3122e;color:#fff;font-size:13.5px;padding:14px 16px;text-ali
 <p class="code">Για τον Άλγκο χρειάζεσαι ένα <b>κλειδί API</b> από εταιρεία τεχνητής νοημοσύνης, δικό σου ή του γονιού σου.</p>
 </div></main>
 <footer>Κωνσταντίνος Ψαρράς · Καθηγητής Πληροφορικής · 2026–2027</footer>
-<script src="mentor/mentor.js"></script>
+<script src="algo/algo.js"></script>
 <script>
 if(window.Mentor){const m=Mentor.mount(document.getElementById("fig"));m.mood("wave",2600);
  const c=document.getElementById("pingko");c.addEventListener("pointerenter",()=>m.mood("dance",2200));c.addEventListener("focus",()=>m.mood("wink",1500));}
@@ -65,6 +65,6 @@ if(window.Mentor){const m=Mentor.mount(document.getElementById("fig"));m.mood("w
 const K={"0":"Εισαγωγή","1":"Ανάλυση προβλήματος","2":"Βασικές έννοιες αλγορίθμων","3":"Δομές δεδομένων και αλγόριθμοι","4":"Τεχνικές σχεδίασης αλγορίθμων","6":"Εισαγωγή στον προγραμματισμό","7":"Βασικές έννοιες προγραμματισμού","8":"Επιλογή και επανάληψη","9":"Πίνακες","10":"Υποπρογράμματα","11":"Σύγχρονα προγραμματιστικά περιβάλλοντα","13":"Εκσφαλμάτωση προγράμματος"};
 const k=new URLSearchParams(location.search).get("k");
 if(k&&K[k]){const c=document.getElementById("chip");c.textContent="Ήρθες από το Κεφάλαιο "+k+" · "+K[k];c.hidden=false;
- document.getElementById("pingko").href="mentor/?k="+encodeURIComponent(k);}
+ document.getElementById("pingko").href="algo/?k="+encodeURIComponent(k);}
 </script>
 </body></html>
